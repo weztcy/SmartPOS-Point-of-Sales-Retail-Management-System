@@ -1,0 +1,9 @@
+vendor
+node_modules
+.env
+storage/mysql
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/views/*
+database/*.sqlite*
+.git

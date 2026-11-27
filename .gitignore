@@ -1,0 +1,46 @@
+# Environment
+**/.env
+.env*.local
+backend/.env.backup
+backend/.env.production
+!.env.example
+
+# Dependencies
+**/node_modules/
+**/vendor/
+
+# Build & Cache
+**/dist/
+**/*.tsbuildinfo
+backend/public/build/
+backend/public/hot/
+backend/public/storage
+.phpunit.cache/
+backend/.phpunit.result.cache
+
+# Database & Storage
+**/storage/mysql/
+**/storage/logs/*
+**/storage/framework/cache/data/*
+**/storage/framework/sessions/*
+**/storage/framework/views/*
+**/storage/local-processes.json
+backend/storage/*.key
+**/database/*.sqlite*
+
+# Testing & Coverage
+coverage/
+test-results/
+playwright-report/
+
+# Logs & Backups
+*.log
+backups/
+
+# OS
+.DS_Store
+Thumbs.db
+# Standard exclusions
+.next/
+.venv/
+__pycache__/

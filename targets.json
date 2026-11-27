@@ -1,0 +1,303 @@
+{
+  "baseUrl": "http://127.0.0.1:5173",
+  "format": "1",
+  "outDir": "screenshots",
+  "targets": [
+    {
+      "module": "01-Public",
+      "name": "Layar Login Workspace",
+      "route": "/?screen=pub-login",
+      "role": "Public",
+      "isOverlay": true,
+      "waitForSelector": ".login, form button"
+    },
+    {
+      "module": "01-Public",
+      "name": "Aksi: Modal Pemulihan Kata Sandi",
+      "route": "/?screen=pub-recovery",
+      "role": "Public",
+      "clickSelector": "button:has-text('Lupa kata sandi?'), .recovery-link",
+      "isOverlay": true,
+      "waitForSelector": ".password-recovery, .modal"
+    },
+    {
+      "module": "02-Kasir-Portal",
+      "name": "Menu 1: Kasir / POS (Katalog Produk & Keranjang)",
+      "route": "/?screen=cashier-pos#pos",
+      "role": "Cashier",
+      "sessionStorage": {
+        "smartpos.token": "5XSMaHN9kkAytJ1XgFkDKWRr4m9O55kS77iVxC3mIexpISeSvu9rCDcKjxH46pzTrmlNIxp5SVmX5UQr",
+        "smartpos.branch": "1"
+      },
+      "waitForSelector": ".pos-layout, .pos-catalog"
+    },
+    {
+      "module": "02-Kasir-Portal",
+      "name": "Aksi Menu 1: Modal Transaksi Tertahan",
+      "route": "/?screen=cashier-hold#pos",
+      "role": "Cashier",
+      "sessionStorage": {
+        "smartpos.token": "5XSMaHN9kkAytJ1XgFkDKWRr4m9O55kS77iVxC3mIexpISeSvu9rCDcKjxH46pzTrmlNIxp5SVmX5UQr",
+        "smartpos.branch": "1"
+      },
+      "clickSelector": "button:has-text('Transaksi tertahan')",
+      "isOverlay": true,
+      "waitForSelector": ".modal"
+    },
+    {
+      "module": "02-Kasir-Portal",
+      "name": "Menu 2: Transaksi Penjualan Kasir",
+      "route": "/?screen=cashier-sales#sales",
+      "role": "Cashier",
+      "sessionStorage": {
+        "smartpos.token": "5XSMaHN9kkAytJ1XgFkDKWRr4m9O55kS77iVxC3mIexpISeSvu9rCDcKjxH46pzTrmlNIxp5SVmX5UQr",
+        "smartpos.branch": "1"
+      },
+      "evalScript": "window.location.hash = 'sales'; window.dispatchEvent(new HashChangeEvent('hashchange'));",
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "02-Kasir-Portal",
+      "name": "Menu 3: Direktori Pelanggan Toko",
+      "route": "/?screen=cashier-customers#customers",
+      "role": "Cashier",
+      "sessionStorage": {
+        "smartpos.token": "5XSMaHN9kkAytJ1XgFkDKWRr4m9O55kS77iVxC3mIexpISeSvu9rCDcKjxH46pzTrmlNIxp5SVmX5UQr",
+        "smartpos.branch": "1"
+      },
+      "evalScript": "window.location.hash = 'customers'; window.dispatchEvent(new HashChangeEvent('hashchange'));",
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 1: Ringkasan & Indikator Kinerja (Dashboard)",
+      "route": "/?screen=owner-dash#dashboard",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "waitForSelector": ".kpi-grid, .panel"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 2: Riwayat Seluruh Transaksi",
+      "route": "/?screen=owner-sales#sales",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 3: Tab 1 - Katalog Master Produk",
+      "route": "/?screen=owner-products#products",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 3: Aksi Tab 1 - Modal Tambah Produk Baru",
+      "route": "/?screen=owner-prod-modal#products",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "clickSelector": "button:has-text('Tambah produk')",
+      "isOverlay": true,
+      "waitForSelector": ".modal"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 3: Tab 2 - Kategori Produk",
+      "route": "/?screen=owner-categories#products",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "tabSelector": ".page-tabs button:nth-child(2)",
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 4: Tab 1 - Persediaan & Monitoring Stok",
+      "route": "/?screen=owner-inventory#inventory",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 4: Aksi Tab 1 - Modal Rekonsiliasi Sistem",
+      "route": "/?screen=owner-reconcile#inventory",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "clickSelector": "button:has-text('Rekonsiliasi')",
+      "isOverlay": true,
+      "waitForSelector": ".modal"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 4: Tab 2 - Histori Mutasi Stok",
+      "route": "/?screen=owner-movements#inventory",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "tabSelector": ".page-tabs button:nth-child(2)",
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 4: Tab 3 - Penerimaan Barang (PO & GRN)",
+      "route": "/?screen=owner-receipts#inventory",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "tabSelector": ".page-tabs button:nth-child(3)",
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 4: Tab 4 - Transfer Antar Cabang",
+      "route": "/?screen=owner-transfers#inventory",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "tabSelector": ".page-tabs button:nth-child(4)",
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 5: Manajemen Mitra Pemasok",
+      "route": "/?screen=owner-suppliers#suppliers",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 6: Direktori & Riwayat Pelanggan",
+      "route": "/?screen=owner-customers#customers",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 7: Tim, Pengguna & Hak Akses",
+      "route": "/?screen=owner-users#users",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 8: Manajemen Multi-Cabang Toko",
+      "route": "/?screen=owner-branches#branches",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 9: Tab 1 - Laporan Penjualan Harian",
+      "route": "/?screen=owner-rep-daily#reports",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "waitForSelector": ".report-metrics, table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 9: Tab 2 - Analitik Produk Terlaris",
+      "route": "/?screen=owner-rep-products#reports",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "tabSelector": ".page-tabs button:nth-child(2)",
+      "waitForSelector": ".report-metrics, table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 9: Tab 3 - Perbandingan Antar Cabang",
+      "route": "/?screen=owner-rep-branches#reports",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "tabSelector": ".page-tabs button:nth-child(3)",
+      "waitForSelector": ".report-metrics, table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 9: Tab 4 - Evaluasi Performa Kasir",
+      "route": "/?screen=owner-rep-cashiers#reports",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "tabSelector": ".page-tabs button:nth-child(4)",
+      "waitForSelector": ".report-metrics, table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 10: Audit Log & Rekam Jejak Keamanan",
+      "route": "/?screen=owner-audit#audit",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "03-Management-Workspace",
+      "name": "Menu 11: Pengaturan Profil & Kebijakan Toko",
+      "route": "/?screen=owner-settings#settings",
+      "role": "Owner",
+      "sessionStorage": {
+        "smartpos.token": "OCJRvfwb59z1g5nFh4U8OQEt4rhOhJmxKSdJAH6ab8oXBCQVjtePOFSpSOPc3ZMOlG6n4qGesdQ8juG7",
+        "smartpos.branch": "all"
+      },
+      "waitForSelector": ".settings-grid, form"
+    }
+  ]
+}
